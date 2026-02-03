@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudScope FaaS Interaction Panel</title>
+<!-- Material Symbols Link -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2b6cee",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a2230",
+              "text-main-light": "#0d121b",
+              "text-main-dark": "#f8f9fc",
+              "text-sec-light": "#4c669a",
+              "text-sec-dark": "#9ca3af",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<div class="relative flex h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Sidebar -->
+<aside class="flex w-72 flex-col border-r border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark h-full">
+<div class="flex flex-col gap-4 p-4 h-full">
+<!-- Brand -->
+<div class="flex gap-3 items-center px-2 py-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shadow-sm border border-slate-200 dark:border-slate-700" data-alt="Abstract blue cloud shape logo for CloudScope" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuXTgMSsGPZHpb-ozwby1FxNBjZHUYkpSBnxs0mcR8ra1ezeUZ9bUw0EYPzoJBwLJNwTOAkaC2V7wJAZ03lU9v73wyGhdKw0nIi0gIqtg6I6NaMlhbYkEuDLujC-NsQ-AghEfeQYBJZt8vKDm1HQanGT9HmgDqPsjJNeVDQCIuujCsZYL_wwYaQEb6QGC1p2XjzlLMT-Q-aKLltRaOBzY4-Ee9Lxpi1WvkQkyc3a0Olp6oHCfay1vb3Ts8ZYHPI6zoTzipL4Yh_plH");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-normal">CloudScope</h1>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs font-normal leading-normal">Educational Platform</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2 mt-4 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-sec-light dark:text-text-sec-dark group-hover:text-primary transition-colors">home</span>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-sec-light dark:text-text-sec-dark group-hover:text-primary transition-colors">dns</span>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">IaaS Modules</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-sec-light dark:text-text-sec-dark group-hover:text-primary transition-colors">settings_input_component</span>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">PaaS Modules</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-sec-light dark:text-text-sec-dark group-hover:text-primary transition-colors">cloud</span>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">SaaS Modules</p>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary" href="#">
+<span class="material-symbols-filled text-primary">code</span>
+<p class="text-primary font-bold text-sm leading-normal">FaaS Interaction</p>
+</a>
+</nav>
+<!-- User Profile (Bottom of sidebar) -->
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 px-2">
+<div class="flex items-center gap-3">
+<div class="bg-slate-200 dark:bg-slate-700 rounded-full h-8 w-8 flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-300">JS</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Jane Student</p>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">Student Plan</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto">
+<div class="flex flex-1 justify-center py-8 px-6 md:px-12">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 w-full gap-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-4 items-end">
+<div class="flex flex-col gap-2 max-w-2xl">
+<h1 class="text-text-main-light dark:text-text-main-dark text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">FaaS Interaction Panel</h1>
+<p class="text-text-sec-light dark:text-text-sec-dark text-base md:text-lg font-normal leading-relaxed">
+                            Trigger serverless functions on-demand and view execution details in real-time. Understand the stateless nature of cloud functions.
+                        </p>
+</div>
+<div class="hidden md:block">
+<span class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">System Operational</span>
+</div>
+</div>
+<!-- Intro Text & Trigger Section -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex flex-col gap-6">
+<div class="flex gap-4 items-start">
+<div class="rounded-full bg-primary/10 p-2 shrink-0 text-primary hidden sm:block">
+<span class="material-symbols-outlined">info</span>
+</div>
+<p class="text-text-main-light dark:text-text-main-dark text-base font-normal leading-relaxed">
+                                Click the button below to simulate a serverless function trigger. The system will provision resources, execute the code logic, and return the output instantly. Note how resources are allocated only during execution.
+                            </p>
+</div>
+<div class="h-px bg-slate-200 dark:bg-slate-700 w-full"></div>
+<div class="flex flex-col sm:flex-row items-center gap-4 justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Function Name</span>
+<span class="font-mono text-xs text-text-sec-light dark:text-text-sec-dark bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">processDataStream_v2</span>
+</div>
+<button class="relative overflow-hidden group flex min-w-[200px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 active:scale-95 transition-all text-white gap-2 font-bold leading-normal tracking-wide shadow-md shadow-blue-500/20">
+<span class="material-symbols-outlined group-hover:animate-pulse">bolt</span>
+<span>Trigger Function</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Execution Log Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-text-main-light dark:text-text-main-dark tracking-tight text-xl font-bold leading-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-text-sec-light dark:text-text-sec-dark">terminal</span>
+                            Execution Log
+                        </h3>
+<div class="flex gap-2">
+<button class="text-xs font-medium text-text-sec-light hover:text-primary dark:text-text-sec-dark dark:hover:text-primary transition-colors">Clear</button>
+<span class="text-slate-300 dark:text-slate-700">|</span>
+<button class="text-xs font-medium text-text-sec-light hover:text-primary dark:text-text-sec-dark dark:hover:text-primary transition-colors">Export</button>
+</div>
+</div>
+<!-- Terminal Window -->
+<div class="w-full rounded-xl overflow-hidden bg-[#1e293b] shadow-lg border border-slate-800 font-mono text-sm leading-6">
+<!-- Terminal Header -->
+<div class="flex items-center justify-between px-4 py-2 bg-[#0f172a] border-b border-slate-700/50">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+</div>
+<div class="text-slate-500 text-xs">bash - cloudscope-cli</div>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</div>
+<!-- Terminal Content -->
+<div class="p-6 text-slate-300 h-64 overflow-y-auto flex flex-col gap-1">
+<div class="flex gap-2 opacity-50">
+<span class="text-blue-400">➜</span>
+<span>~ initializing function context...</span>
+</div>
+<div class="flex gap-2">
+<span class="text-blue-400">➜</span>
+<span class="text-white">trigger --function processDataStream_v2 --async</span>
+</div>
+<div class="mt-2 pl-4 border-l-2 border-slate-700">
+<p class="text-slate-400">[INFO] Warm start detected. Reusing container environment.</p>
+<p class="text-slate-400">[INFO] Loading payload data (24kb)...</p>
+<p class="text-slate-400">[INFO] Processing records 1-100...</p>
+<p class="text-green-400 font-bold mt-1">[SUCCESS] Function executed successfully.</p>
+</div>
+<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-800/50 p-4 rounded-lg border border-slate-700/50">
+<div>
+<span class="block text-xs uppercase tracking-wider text-slate-500">Status</span>
+<span class="text-green-400 font-bold">200 OK</span>
+</div>
+<div>
+<span class="block text-xs uppercase tracking-wider text-slate-500">Duration</span>
+<span class="text-white">124ms</span>
+</div>
+<div>
+<span class="block text-xs uppercase tracking-wider text-slate-500">Execution ID</span>
+<span class="text-blue-300">req_8f7d-2b9a-4c1e</span>
+</div>
+<div>
+<span class="block text-xs uppercase tracking-wider text-slate-500">Timestamp</span>
+<span class="text-white">2023-10-27 14:30:05 UTC</span>
+</div>
+</div>
+<div class="flex gap-2 mt-2 animate-pulse">
+<span class="text-blue-400">➜</span>
+<span class="w-2 h-5 bg-slate-400 block"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Metrics Preview -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-xs text-text-sec-light dark:text-text-sec-dark font-medium uppercase">Total Invocations</span>
+<span class="text-2xl font-bold text-text-main-light dark:text-text-main-dark">1,248</span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-xs text-text-sec-light dark:text-text-sec-dark font-medium uppercase">Avg. Duration</span>
+<span class="text-2xl font-bold text-text-main-light dark:text-text-main-dark">86ms</span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-xs text-text-sec-light dark:text-text-sec-dark font-medium uppercase">Estimated Cost</span>
+<span class="text-2xl font-bold text-text-main-light dark:text-text-main-dark">$0.04</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
